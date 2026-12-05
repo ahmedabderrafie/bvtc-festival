@@ -29,10 +29,33 @@
     { name: "El Dey", day: "d2", origin: "Algérie", style: "Chaâbi fusion", file: "El Dey 2.jpg" },
     { name: "Dhafer Youssef", day: "d2", origin: "Tunisie", style: "Oud & jazz oriental", file: "Dhafer_Youssef,_Tunisia,_2023.jpg" },
     { name: "Majid Bekkas", day: "d2", origin: "Maroc", style: "Afro-gnaoua blues", file: "Majid_Bekkas.jpg" },
-    { name: "Buena Vista Tanger Club Band", day: "both", origin: "Tanger", style: "Son cubano, salsa & jam", file: null, wide: true },
+    { name: "Buena Vista Tanger Club Band", day: "both", origin: "Tanger", style: "Son cubano, salsa & jam", file: null },
   ];
 
   const STAGES = { main: "Scène du Détroit", terrace: "Terrasse Hercule", site: "Tout le site", beach: "Plage" };
+
+  // Official logos from Wikimedia Commons; entries without `file` render as a wordmark tile.
+  const PARTNERS = [
+    { name: "Ministère de la Jeunesse, de la Culture et de la Communication", short: "Ministère de la Culture", group: "inst", file: "Coat of arms of Morocco.svg" },
+    { name: "Région Tanger-Tétouan-Al Hoceïma", short: "Région TTA", sub: "Tanger · Tétouan · Al Hoceïma", group: "inst" },
+    { name: "Commune de Tanger", short: "Ville de Tanger", sub: "Commune urbaine", group: "inst" },
+    { name: "Conseil Régional du Tourisme Tanger", short: "CRT Tanger", sub: "Conseil Régional du Tourisme", group: "inst" },
+    { name: "Institut français du Maroc", group: "cult", file: "IF Logo Sans Bleu RVB.svg" },
+    { name: "Instituto Cervantes", group: "cult", file: "Logotipo del Instituto Cervantes.svg" },
+    { name: "Junta de Andalucía", group: "cult", file: "Logotipo de la Junta de Andalucía 2020.svg" },
+    { name: "Cinémathèque de Tanger", short: "Cinémathèque", sub: "de Tanger · Cinéma Rif", group: "cult" },
+    { name: "Médi1", group: "media", file: "Medi 1 TV logo.png" },
+    { name: "2M", group: "media", file: "2M TV logo.svg" },
+    { name: "Hit Radio", group: "media", file: "HITRADIOMAROC.png" },
+    { name: "Le360", group: "media", file: "Le360-actu-maroc.svg" },
+    { name: "TelQuel", short: "TelQuel", sub: "Magazine", group: "media" },
+    { name: "Royal Air Maroc", group: "priv", file: "Logo Royal Air Maroc.svg" },
+    { name: "Maroc Telecom", group: "priv", file: "Maroc Telecom logo.png" },
+    { name: "ONCF · Al Boraq", short: "ONCF", sub: "Al Boraq · Train à grande vitesse", group: "priv" },
+    { name: "Ferries Tarifa – Tanger", short: "Ferries", sub: "Tarifa ⇄ Tanger Ville", group: "priv" },
+    { name: "Hôtels & riads de Tanger", short: "Hôtels & Riads", sub: "de Tanger", group: "priv" },
+  ];
+  const PARTNER_GROUPS = { inst: "Institutionnel", cult: "Culturel", media: "Média", priv: "Mobilité & privé" };
 
   const PROGRAM = {
     d1: [
@@ -147,10 +170,10 @@
     const canvas = $(".waves");
     const ctx = canvas.getContext("2d");
     const layers = [
-      { amp: 14, len: 0.008, speed: 0.6, y: 0.45, color: "rgba(63,120,150,0.35)" },
-      { amp: 18, len: 0.006, speed: -0.45, y: 0.58, color: "rgba(216,125,47,0.25)" },
-      { amp: 12, len: 0.011, speed: 0.8, y: 0.72, color: "rgba(41,70,93,0.75)" },
-      { amp: 8, len: 0.014, speed: -0.9, y: 0.86, color: "rgba(13,9,8,1)" },
+      { amp: 16, len: 0.007, speed: 0.6, y: 0.42, color: "rgba(242,177,52,0.55)" },
+      { amp: 18, len: 0.006, speed: -0.45, y: 0.55, color: "rgba(15,123,131,0.55)" },
+      { amp: 12, len: 0.011, speed: 0.8, y: 0.7, color: "rgba(45,75,196,0.75)" },
+      { amp: 8, len: 0.014, speed: -0.9, y: 0.84, color: "#2d4bc4" },
     ];
     let w, h, t = 0, running = true;
     const resize = () => {
@@ -195,14 +218,19 @@
   const initScroll = () => {
     const bar = $(".scroll-progress");
     const topbar = $(".topbar");
-    const heroBg = $(".hero-bg");
+    const parallax = $$("[data-parallax]");
+    const mobileCta = $(".mobile-cta");
+    const tickets = $("#billetterie");
     let ticking = false;
     const update = () => {
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - innerHeight;
       bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
       topbar.classList.toggle("is-scrolled", y > 30);
-      if (!reduceMotion && y < innerHeight * 1.2) heroBg.style.transform = `translate3d(0, ${y * 0.25}px, 0) scale(1.05)`;
+      if (!reduceMotion && y < innerHeight * 1.3) parallax.forEach((el) => (el.style.translate = `0 ${y * +el.dataset.parallax}px`));
+      // Sticky phone CTA: after the hero, hidden while the ticket section is on screen.
+      const tr = tickets.getBoundingClientRect();
+      mobileCta.classList.toggle("is-visible", y > innerHeight * 0.8 && !(tr.top < innerHeight && tr.bottom > 0));
       ticking = false;
     };
     window.addEventListener("scroll", () => {
@@ -279,28 +307,67 @@
       });
       el.addEventListener("pointerleave", () => (el.style.transform = ""));
     });
-    const glow = $(".cursor-glow");
-    let gx = 0, gy = 0, tx = 0, ty = 0;
-    window.addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; glow.style.opacity = 1; }, { passive: true });
-    const follow = () => {
-      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
-      glow.style.transform = `translate(${gx - 210}px, ${gy - 210}px)`;
-      requestAnimationFrame(follow);
+  };
+
+  /* ---------------- Line-up poster ---------------- */
+  const renderPoster = () => {
+    const col = (day, label, sub) => {
+      const list = ARTISTS.filter((a) => a.day === day);
+      const head = list.find((a) => a.headliner);
+      const rest = list.filter((a) => !a.headliner).map((a) => escapeHTML(a.name)).join("<i>✦</i>");
+      return `<div class="poster-day"><small>${label}</small><div class="poster-head">${escapeHTML(head.name)}</div><div class="poster-list">${rest}</div><small style="margin-top:.6rem">${sub}</small></div>`;
     };
-    follow();
+    $("#poster").innerHTML = `
+      <div class="poster-kicker">Buena Vista Tanger Festival · Juin 2027</div>
+      <div class="poster-cols">
+        ${col("d1", "Samedi 19 juin", "Rive Sud — Les racines")}
+        <svg class="poster-sep" viewBox="0 0 100 100" aria-hidden="true"><use href="#khatam" /></svg>
+        ${col("d2", "Dimanche 20 juin", "Rive Nord — L’Andalousie")}
+      </div>
+      <div class="poster-foot"><strong>+ Buena Vista Tanger Club Band</strong> · Open Mic du Détroit · Ateliers · Table ronde · Souk créatif</div>`;
+  };
+
+  /* ---------------- Partners logo wall ---------------- */
+  const renderPartners = () => {
+    const wall = $("#logo-wall");
+    const wordmark = (p) => `<span class="wordmark"><strong>${escapeHTML(p.short || p.name)}</strong>${p.sub ? `<small>${escapeHTML(p.sub)}</small>` : ""}</span>`;
+    wall.innerHTML = PARTNERS.map((p) => `
+      <figure class="logo-tile reveal" data-group="${p.group}" title="${escapeHTML(p.name)}">
+        ${p.file ? `<img src="${commons(p.file, 360)}" alt="Logo ${escapeHTML(p.name)}" loading="lazy" decoding="async" />` : wordmark(p)}
+        <figcaption>${PARTNER_GROUPS[p.group]}</figcaption>
+      </figure>`).join("");
+    // Fallback to a wordmark if a remote logo fails to load.
+    $$("img", wall).forEach((img, i) => img.addEventListener("error", () => {
+      const p = PARTNERS.filter((x) => x.file)[i];
+      img.outerHTML = wordmark(p);
+    }, { once: true }));
+    observeReveals(wall);
+
+    $$("[data-pfilter]").forEach((btn) => btn.addEventListener("click", () => {
+      $$("[data-pfilter]").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
+      const f = btn.dataset.pfilter;
+      let i = 0;
+      $$(".logo-tile", wall).forEach((tile) => {
+        const show = f === "all" || tile.dataset.group === f;
+        tile.classList.toggle("is-hidden", !show);
+        if (show && !reduceMotion) tile.animate([{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "none" }], { duration: 450, delay: i++ * 40, easing: "cubic-bezier(0.22,1,0.36,1)", fill: "backwards" });
+      });
+    }));
   };
 
   /* ---------------- Artists ---------------- */
   const renderArtists = () => {
     const wrap = $("#artists");
-    const dayLabel = { d1: "Samedi 19 juin", d2: "Dimanche 20 juin", both: "Samedi & dimanche" };
+    const dayLabel = { d1: "Samedi 19", d2: "Dimanche 20", both: "Sam. & dim." };
     wrap.innerHTML = ARTISTS.map((a) => `
-      <article class="artist reveal${a.headliner ? " is-headliner" : ""}${a.wide ? " is-wide" : ""}" data-day="${a.day}">
+      <article class="artist reveal" data-day="${a.day}">
+        <div class="artist-media">
         ${a.file
-          ? `<img src="${commons(a.file, a.headliner ? 1400 : 800)}" alt="${escapeHTML(a.name)} en concert" loading="lazy" decoding="async" />
+          ? `<img src="${commons(a.file, 800)}" alt="${escapeHTML(a.name)} en concert" loading="lazy" decoding="async" />
              <a class="artist-credit" href="${commonsPage(a.file)}" target="_blank" rel="noopener" title="Source et licence de la photo">© Wikimedia Commons</a>`
           : `<div class="artist-ph" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#khatam" /></svg></div>`}
         ${a.headliner ? `<span class="badge-hl">Tête d’affiche</span>` : ""}
+        </div>
         <div class="artist-body">
           <span class="day">${dayLabel[a.day]}</span>
           <h3>${escapeHTML(a.name)}</h3>
@@ -308,11 +375,11 @@
           <span class="artist-origin">${escapeHTML(a.origin)}</span>
         </div>
       </article>`).join("");
-    $$(".artist", wrap).forEach((el) => addTilt(el, 6));
+    $$(".artist", wrap).forEach((el) => addTilt(el, 5));
     observeReveals(wrap);
 
-    $$(".filter").forEach((btn) => btn.addEventListener("click", () => {
-      $$(".filter").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
+    $$("[data-filter]").forEach((btn) => btn.addEventListener("click", () => {
+      $$("[data-filter]").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
       const f = btn.dataset.filter;
       $$(".artist", wrap).forEach((card, i) => {
         const show = f === "all" || card.dataset.day === f || card.dataset.day === "both";
@@ -555,7 +622,9 @@
   /* ---------------- Boot ---------------- */
   document.addEventListener("DOMContentLoaded", () => {
     splitTitle();
+    renderPoster();
     renderArtists();
+    renderPartners();
     initProgram();
     initCalendar();
     initTickets();

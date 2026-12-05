@@ -16,7 +16,6 @@
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
 
   <!-- ========== NAV ========== -->
   <header class="topbar">
@@ -69,8 +68,8 @@
         </p>
 
         <div class="hero-meta reveal">
-          <div class="meta-pill"><span class="dot"></span>Sam. 19 &amp; Dim. 20 juin 2027</div>
-          <div class="meta-pill">Petit Capri · Tanger, face à la mer</div>
+          <div class="meta-pill"><svg class="icon icon--sm"><use href="#i-calendar" /></svg>Sam. 19 &amp; Dim. 20 juin 2027</div>
+          <div class="meta-pill"><svg class="icon icon--sm"><use href="#i-pin" /></svg>Petit Capri · Tanger, face à la mer</div>
         </div>
 
         <div class="countdown reveal" aria-label="Compte à rebours avant le festival">
@@ -161,35 +160,35 @@
           </p>
         </div>
         <div class="themes">
-          <article class="theme-card reveal tilt" style="--hue: var(--accent)">
-            <span class="theme-num">01</span>
+          <article class="theme-card reveal tilt" style="--hue: var(--terracotta)">
+            <div class="theme-top"><span class="theme-icon"><svg class="icon"><use href="#i-arch" /></svg></span><span class="theme-num">01</span></div>
             <h3>Al-Andalus, la mémoire partagée</h3>
             <p>Musique arabo-andalouse de Tétouan et Chefchaouen, flamenco de Cordoue et de Séville : un même héritage, de part et d’autre du détroit.</p>
           </article>
-          <article class="theme-card reveal tilt" style="--hue: var(--gold)">
-            <span class="theme-num">02</span>
+          <article class="theme-card reveal tilt" style="--hue: var(--saffron)">
+            <div class="theme-top"><span class="theme-icon"><svg class="icon"><use href="#i-qraqeb" /></svg></span><span class="theme-num">02</span></div>
             <h3>Racines africaines</h3>
             <p>Les Gnaoua, les Maîtres Musiciens de Jajouka dans le Rif voisin, les rythmes amazighs : le pouls du continent qui monte vers la mer.</p>
           </article>
           <article class="theme-card reveal tilt" style="--hue: var(--sea)">
-            <span class="theme-num">03</span>
+            <div class="theme-top"><span class="theme-icon"><svg class="icon"><use href="#i-globe" /></svg></span><span class="theme-num">03</span></div>
             <h3>Tanger, ville-monde</h3>
             <p>Zone internationale, Paul Bowles, la Beat Generation, Mohamed Choukri : une ville qui a toujours inspiré les artistes du monde entier.</p>
           </article>
-          <article class="theme-card reveal tilt" style="--hue: var(--rust)">
-            <span class="theme-num">04</span>
+          <article class="theme-card reveal tilt" style="--hue: var(--majorelle)">
+            <div class="theme-top"><span class="theme-icon"><svg class="icon"><use href="#i-oud" /></svg></span><span class="theme-num">04</span></div>
             <h3>Rives sud &amp; est</h3>
             <p>Chaâbi d’Alger, raï d’Oran, oud de Tunis et de Beyrouth : la Méditerranée arabe en dialogue avec le jazz et l’électro.</p>
           </article>
-          <article class="theme-card reveal tilt" style="--hue: var(--coral)">
-            <span class="theme-num">05</span>
+          <article class="theme-card reveal tilt" style="--hue: var(--rose)">
+            <div class="theme-top"><span class="theme-icon"><svg class="icon"><use href="#i-maracas" /></svg></span><span class="theme-num">05</span></div>
             <h3>L’esprit Buena Vista</h3>
             <p>Son cubano, salsa et jam sessions : l’ADN du club, et une scène ouverte où le public devient musicien.</p>
           </article>
           <article class="theme-card theme-card--cta reveal">
             <h3>Le fil rouge : « La mer qui relie »</h3>
             <p>Scénographie en bleus et ocres, installations sonores sur l’eau, table ronde sur les migrations musicales et une démarche éco-responsable pour protéger le littoral.</p>
-            <a href="#programme" class="link-arrow">Voir comment ça se traduit →</a>
+            <a href="#programme" class="link-arrow">Voir comment ça se traduit <svg class="icon icon--sm"><use href="#i-arrow" /></svg></a>
           </article>
         </div>
       </div>
@@ -210,6 +209,8 @@
           </div>
         </div>
 
+        <div class="poster reveal" id="poster" aria-label="Affiche du line-up"></div>
+
         <div class="artists" id="artists">
           <!-- Populated by script.js from ARTISTS data -->
         </div>
@@ -218,7 +219,7 @@
     </section>
 
     <!-- ========== PROGRAMME ========== -->
-    <section id="programme" class="section-alt">
+    <section id="programme" class="section--blue">
       <div class="container">
         <div class="section-head reveal">
           <div class="tag">Programme</div>
@@ -306,10 +307,10 @@
             </figure>
           </div>
           <div class="venue-info">
-            <div class="info-row reveal"><small>Adresse</small><a href="https://www.google.com/maps/place/Petit+Capri+Tanger/@35.7798158,-5.8110833,17z" target="_blank" rel="noopener">Petit Capri, Tanger — face à la mer ↗</a></div>
-            <div class="info-row reveal"><small>Navettes</small>Gratuites depuis la Place de France, la Gare Tanger Ville (Al Boraq) et le port de Tanger Ville.</div>
-            <div class="info-row reveal"><small>Off du festival</small>Soirées « after » au <a href="https://buenavistatangerclub.com/" target="_blank" rel="noopener">Buena Vista Tanger Club ↗</a>, au cœur de la médina, sur ses 4 étages.</div>
-            <div class="info-row reveal"><small>Venir de l’Espagne</small>Ferry Tarifa – Tanger Ville en ~1 h : le festival est à une traversée de l’Andalousie.</div>
+            <div class="info-row reveal"><svg class="icon info-ico"><use href="#i-pin" /></svg><div><small>Adresse</small><a href="https://www.google.com/maps/place/Petit+Capri+Tanger/@35.7798158,-5.8110833,17z" target="_blank" rel="noopener">Petit Capri, Tanger — face à la mer ↗</a></div></div>
+            <div class="info-row reveal"><svg class="icon info-ico"><use href="#i-bus" /></svg><div><small>Navettes</small>Gratuites depuis la Place de France, la Gare Tanger Ville (Al Boraq) et le port de Tanger Ville.</div></div>
+            <div class="info-row reveal"><svg class="icon info-ico"><use href="#i-moon" /></svg><div><small>Off du festival</small>Soirées « after » au <a href="https://buenavistatangerclub.com/" target="_blank" rel="noopener">Buena Vista Tanger Club ↗</a>, au cœur de la médina, sur ses 4 étages.</div></div>
+            <div class="info-row reveal"><svg class="icon info-ico"><use href="#i-ferry" /></svg><div><small>Venir de l’Espagne</small>Ferry Tarifa – Tanger Ville en ~1 h : le festival est à une traversée de l’Andalousie.</div></div>
             <iframe class="reveal" title="Carte du Petit Capri à Tanger" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
               src="https://www.google.com/maps?q=35.7798158,-5.8085084&z=15&output=embed"></iframe>
           </div>
@@ -329,7 +330,7 @@
             <li><i class="lg lg-mic"></i>Open Mic</li>
             <li><i class="lg lg-club"></i>Buena Vista Tanger Club</li>
           </ul>
-          <button class="btn btn-secondary magnetic" id="ics-btn" type="button">＋ Ajouter le festival à mon agenda</button>
+          <button class="btn btn-secondary magnetic" id="ics-btn" type="button"><svg class="icon"><use href="#i-calendar" /></svg>Ajouter le festival à mon agenda</button>
         </div>
 
         <div class="card calendar reveal">
@@ -378,14 +379,14 @@
           <h2 class="section-title">L’expérience festival</h2>
         </div>
         <div class="grid-4">
-          <div class="card feature reveal"><span class="ico">🍋</span><h3>Saveurs des deux rives</h3><p>Cuisine méditerranéenne du Petit Capri, tapas andalouses, street-food tangéroise et thé à la menthe.</p></div>
-          <div class="card feature reveal"><span class="ico">🧵</span><h3>Souk créatif</h3><p>Artisans de la médina, créateurs locaux, vinyles et instruments traditionnels.</p></div>
-          <div class="card feature reveal"><span class="ico">🥁</span><h3>Ateliers &amp; masterclass</h3><p>Initiation aux qraqeb gnaoua, au compás flamenco et au chant andalou.</p></div>
-          <div class="card feature reveal"><span class="ico">🌊</span><h3>Festival éco-responsable</h3><p>Gobelets réutilisables, zéro plastique, nettoyage de plage solidaire le dimanche matin.</p></div>
-          <div class="card feature reveal"><span class="ico">♿</span><h3>Accessible à tous</h3><p>Accès PMR, espace famille, tarif réduit étudiants &amp; résidents de Tanger.</p></div>
-          <div class="card feature reveal"><span class="ico">🎙️</span><h3>Table ronde</h3><p>« Tanger, ville-monde : de Bowles à aujourd’hui » avec musiciens, écrivains et historiens.</p></div>
-          <div class="card feature reveal"><span class="ico">📸</span><h3>Exposition photo</h3><p>« Le détroit en musique » : regards de photographes des deux rives.</p></div>
-          <div class="card feature reveal"><span class="ico">🎟️</span><h3>Fête de la Musique</h3><p>Le 21 juin, after gratuit au Buena Vista Tanger Club pour clôturer en beauté.</p></div>
+          <div class="card feature reveal"><span class="ico"><svg class="icon"><use href="#i-tea" /></svg></span><h3>Saveurs des deux rives</h3><p>Cuisine méditerranéenne du Petit Capri, tapas andalouses, street-food tangéroise et thé à la menthe.</p></div>
+          <div class="card feature reveal"><span class="ico"><svg class="icon"><use href="#i-lantern" /></svg></span><h3>Souk créatif</h3><p>Artisans de la médina, créateurs locaux, vinyles et instruments traditionnels.</p></div>
+          <div class="card feature reveal"><span class="ico"><svg class="icon"><use href="#i-darbuka" /></svg></span><h3>Ateliers &amp; masterclass</h3><p>Initiation aux qraqeb gnaoua, au compás flamenco et au chant andalou.</p></div>
+          <div class="card feature reveal"><span class="ico"><svg class="icon"><use href="#i-wave" /></svg></span><h3>Festival éco-responsable</h3><p>Gobelets réutilisables, zéro plastique, nettoyage de plage solidaire le dimanche matin.</p></div>
+          <div class="card feature reveal"><span class="ico"><svg class="icon"><use href="#i-access" /></svg></span><h3>Accessible à tous</h3><p>Accès PMR, espace famille, tarif réduit étudiants &amp; résidents de Tanger.</p></div>
+          <div class="card feature reveal"><span class="ico"><svg class="icon"><use href="#i-mic" /></svg></span><h3>Table ronde</h3><p>« Tanger, ville-monde : de Bowles à aujourd’hui » avec musiciens, écrivains et historiens.</p></div>
+          <div class="card feature reveal"><span class="ico"><svg class="icon"><use href="#i-camera" /></svg></span><h3>Exposition photo</h3><p>« Le détroit en musique » : regards de photographes des deux rives.</p></div>
+          <div class="card feature reveal"><span class="ico"><svg class="icon"><use href="#i-ticket" /></svg></span><h3>Fête de la Musique</h3><p>Le 21 juin, after gratuit au Buena Vista Tanger Club pour clôturer en beauté.</p></div>
         </div>
       </div>
     </section>
@@ -399,44 +400,14 @@
           <p class="section-text">Une proposition de partenaires institutionnels, culturels, médias et privés à solliciter, organisée par cercle d’engagement.</p>
         </div>
 
-        <div class="partners">
-          <div class="partner-group reveal">
-            <h3>Institutionnels</h3>
-            <ul>
-              <li>Ministère de la Jeunesse, de la Culture et de la Communication</li>
-              <li>Région Tanger-Tétouan-Al Hoceïma</li>
-              <li>Commune de Tanger</li>
-              <li>Conseil Régional du Tourisme Tanger</li>
-            </ul>
-          </div>
-          <div class="partner-group reveal">
-            <h3>Culturels &amp; diplomatiques</h3>
-            <ul>
-              <li>Institut français de Tanger</li>
-              <li>Instituto Cervantes de Tánger</li>
-              <li>Junta de Andalucía</li>
-              <li>Cinémathèque de Tanger</li>
-            </ul>
-          </div>
-          <div class="partner-group reveal">
-            <h3>Médias</h3>
-            <ul>
-              <li>Medi1 Radio (née à Tanger)</li>
-              <li>2M</li>
-              <li>Hit Radio</li>
-              <li>TelQuel · Le360</li>
-            </ul>
-          </div>
-          <div class="partner-group reveal">
-            <h3>Mobilité &amp; privés</h3>
-            <ul>
-              <li>ONCF · Al Boraq</li>
-              <li>Royal Air Maroc</li>
-              <li>Compagnies de ferry Tarifa – Tanger</li>
-              <li>Hôtels &amp; riads de Tanger</li>
-            </ul>
-          </div>
+        <div class="logo-filters" role="tablist" aria-label="Filtrer les partenaires">
+          <button class="filter is-active" data-pfilter="all" role="tab" aria-selected="true">Tous</button>
+          <button class="filter" data-pfilter="inst" role="tab" aria-selected="false">Institutionnels</button>
+          <button class="filter" data-pfilter="cult" role="tab" aria-selected="false">Culturels</button>
+          <button class="filter" data-pfilter="media" role="tab" aria-selected="false">Médias</button>
+          <button class="filter" data-pfilter="priv" role="tab" aria-selected="false">Mobilité &amp; privés</button>
         </div>
+        <div class="logo-wall" id="logo-wall"><!-- Populated by script.js from PARTNERS data --></div>
 
         <div class="tiers">
           <div class="tier reveal"><h4>Ami du Festival</h4><p>Logo sur le site, 4 pass 2 jours, mention réseaux sociaux.</p></div>
@@ -491,22 +462,35 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-wrap">
-      <div>
-        <strong>Buena Vista Tanger Festival · Entre Deux Rives</strong>
-        <p>19 &amp; 20 juin 2027 · Petit Capri, Tanger, Maroc</p>
-        <p>Une initiative du <a href="https://buenavistatangerclub.com/" target="_blank" rel="noopener">Buena Vista Tanger Club</a>.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#programme">Programme</a>
-        <a href="#billetterie">Billetterie</a>
-        <a href="#openmic">Open Mic</a>
-        <a href="#partenaires">Partenaires</a>
+    <div class="container">
+      <div class="footer-big" aria-hidden="true">Entre Deux <em>Rives</em></div>
+      <div class="footer-grid">
+        <div>
+          <a href="#accueil" class="brand brand--footer">
+            <span class="brand-mark"><img src="https://buenavistatangerclub.com/images/logo.jpeg" alt="" width="46" height="46" /></span>
+            <span class="brand-text">Buena Vista Tanger Festival<small>1ʳᵉ édition · 2027</small></span>
+          </a>
+          <p>Une initiative du <a href="https://buenavistatangerclub.com/" target="_blank" rel="noopener">Buena Vista Tanger Club</a>, la maison de la musique live au cœur de la médina.</p>
+        </div>
+        <div>
+          <h4>Le festival</h4>
+          <a href="#thematique">Thématique</a><a href="#lineup">Artistes</a><a href="#programme">Programme</a><a href="#openmic">Open Mic</a>
+        </div>
+        <div>
+          <h4>Infos</h4>
+          <a href="#billetterie">Billetterie</a><a href="#lieu">Accès &amp; lieu</a><a href="#calendrier">Calendrier</a><a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Quand &amp; où</h4>
+          <p><svg class="icon icon--sm"><use href="#i-calendar" /></svg> 19 &amp; 20 juin 2027</p>
+          <p><svg class="icon icon--sm"><use href="#i-pin" /></svg> Petit Capri, Tanger</p>
+          <a href="#partenaires">Devenir partenaire</a>
+        </div>
       </div>
     </div>
     <div class="container credits">
       Photos : Wikimedia Commons (licences CC BY / CC BY-SA, voir les pages des fichiers liées sur chaque artiste) et Petit Capri.
-      Maquette de proposition — programmation et partenaires non contractuels.
+      Icônes dessinées sur mesure pour le festival. Maquette de proposition — programmation et partenaires non contractuels.
     </div>
   </footer>
 
@@ -540,15 +524,119 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Moroccan 8-point star (khatam) used across the page -->
+  <a href="#billetterie" class="mobile-cta" aria-label="Réserver mon pass dès 350 MAD">
+    <span><small>Pass dès</small><strong>350 MAD</strong></span>
+    <span class="mobile-cta-btn">Réserver <svg class="icon icon--sm"><use href="#i-arrow" /></svg></span>
+  </a>
+
+  <!-- Custom icon set — Buena Vista Tanger Festival (24×24, 1.6 stroke, saffron accent) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <g id="khatam">
         <rect x="20" y="20" width="60" height="60" fill="currentColor" />
         <rect x="20" y="20" width="60" height="60" fill="currentColor" transform="rotate(45 50 50)" />
-        <circle cx="50" cy="50" r="14" style="fill: var(--khatam-hole, #0d0908)" />
+        <circle cx="50" cy="50" r="14" style="fill: var(--khatam-hole, #FBF5EA)" />
       </g>
     </defs>
+    <symbol id="i-tea" viewBox="0 0 24 24">
+      <path d="M12.2 8.2c-1.4-1.9-1-4.1.9-5.2.6 2 .2 3.9-.9 5.2Z" style="fill:var(--ico-accent)" />
+      <path d="M12.2 8.2c1.1-1.3 2.9-1.8 4.6-1-1 1.5-2.8 2-4.6 1Z" style="fill:var(--ico-accent)" />
+      <path d="M6.5 9h11l-1.3 10.3a2 2 0 0 1-2 1.7H9.8a2 2 0 0 1-2-1.7Z" />
+      <path d="M7.3 13.5h9.4" /><path d="M8.6 16.6l1 1 1-1 1 1 1-1 1 1 1-1" />
+    </symbol>
+    <symbol id="i-lantern" viewBox="0 0 24 24">
+      <circle cx="12" cy="2.6" r="1" /><path d="M9.5 6h5l-.9-2.2h-3.2Z" />
+      <path d="M8.3 6c-1.3 3.6-1.3 8.4 0 12h7.4c1.3-3.6 1.3-8.4 0-12Z" />
+      <path d="M12 8.6c-1.6 1-2 3-2 6.2h4c0-3.2-.4-5.2-2-6.2Z" style="fill:var(--ico-accent)" />
+      <path d="M9.4 18l.8 2.4h3.6l.8-2.4" />
+    </symbol>
+    <symbol id="i-darbuka" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="4.8" rx="6.2" ry="2" />
+      <path d="M5.8 4.8c0 4 4.2 5.8 4.2 8-2.1 1.1-3 4.2-3 7.4h10c0-3.2-.9-6.3-3-7.4 0-2.2 4.2-4 4.2-8" />
+      <path d="M7.4 8.3l1.6 1.5 1.5-1.4 1.5 1.4 1.5-1.4 1.5 1.4 1.6-1.5" style="stroke:var(--ico-accent)" />
+    </symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24">
+      <path d="M12.6 11.4c-3.2-.6-4.8-3.6-3.7-8 4.2.4 6.1 3.6 3.7 8Z" style="fill:var(--ico-accent)" />
+      <path d="M12.6 11.4c-.5-2.4-1.4-4.4-2.8-6" />
+      <path d="M2 15.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" />
+      <path d="M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" />
+    </symbol>
+    <symbol id="i-access" viewBox="0 0 24 24">
+      <circle cx="12" cy="4.4" r="2.2" style="fill:var(--ico-accent)" />
+      <path d="M4.5 8.6c2.5.8 5 1.2 7.5 1.2s5-.4 7.5-1.2" /><path d="M12 9.8v4.4l-3.2 7" /><path d="M12 14.2l3.2 7" />
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <rect x="8.6" y="2" width="6.8" height="11.5" rx="3.4" />
+      <path d="M8.6 6.4h6.8M8.6 9.2h6.8" style="stroke:var(--ico-accent)" />
+      <path d="M5.5 11a6.5 6.5 0 0 0 13 0" /><path d="M12 17.5V21M8.5 21h7" />
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M3 9.5A2.5 2.5 0 0 1 5.5 7h2l1.6-2.6h5.8L16.5 7h2A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z" />
+      <circle cx="12" cy="13.4" r="3.6" /><circle cx="12" cy="13.4" r="1.5" style="fill:var(--ico-accent);stroke:none" />
+    </symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24">
+      <path d="M3 6.5h18v3.6a2 2 0 0 0 0 3.8v3.6H3v-3.6a2 2 0 0 0 0-3.8Z" />
+      <g style="fill:var(--ico-accent);stroke:none"><rect x="10" y="10" width="4" height="4" /><rect x="10" y="10" width="4" height="4" transform="rotate(45 12 12)" /></g>
+    </symbol>
+    <symbol id="i-arch" viewBox="0 0 24 24">
+      <path d="M6.4 21v-7.6C5 12 4.4 10.5 4.4 9a7.6 7.6 0 0 1 15.2 0c0 1.5-.6 3-2 4.4V21" />
+      <path d="M9.8 21v-4.6a2.2 2.2 0 0 1 4.4 0V21Z" style="fill:var(--ico-accent)" /><path d="M3 21h18" />
+    </symbol>
+    <symbol id="i-qraqeb" viewBox="0 0 24 24">
+      <circle cx="6.5" cy="6.5" r="3" /><circle cx="13" cy="13" r="3" /><path d="M8.6 8.6l2.3 2.3" />
+      <circle cx="17.5" cy="6.5" r="2.4" style="fill:var(--ico-accent)" /><circle cx="17.5" cy="16.5" r="2.4" style="fill:var(--ico-accent)" /><path d="M17.5 8.9v5.2" />
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="3.8" ry="9" /><path d="M3 12h18" />
+      <path d="M4.8 7h14.4M4.8 17h14.4" style="stroke:var(--ico-accent)" />
+    </symbol>
+    <symbol id="i-oud" viewBox="0 0 24 24">
+      <path d="M14.3 9.7c2 2 1.6 6-1.2 8.8s-6.8 3.2-8.8 1.2-1.6-6 1.2-8.8 6.8-3.2 8.8-1.2Z" />
+      <circle cx="9.2" cy="14.8" r="1.6" style="fill:var(--ico-accent)" /><path d="M14.3 9.7l5-5" /><path d="M17.8 2.8l3.4 3.4" />
+    </symbol>
+    <symbol id="i-maracas" viewBox="0 0 24 24">
+      <ellipse cx="8" cy="7.5" rx="3.6" ry="4.6" transform="rotate(-20 8 7.5)" /><path d="M9.6 11.8l2.4 9" />
+      <ellipse cx="16.4" cy="7.5" rx="3.6" ry="4.6" transform="rotate(20 16.4 7.5)" style="fill:var(--ico-accent)" /><path d="M14.8 11.8l-2.4 9" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21.5s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12Z" />
+      <path d="M10.2 12.4V9.6a1.8 1.8 0 0 1 3.6 0v2.8Z" style="fill:var(--ico-accent)" />
+    </symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24">
+      <rect x="4" y="3.5" width="16" height="14" rx="3" /><rect x="6.3" y="5.8" width="11.4" height="4.6" rx="1.2" style="fill:var(--ico-accent)" />
+      <path d="M4 13h16" /><circle cx="8" cy="19.6" r="1.4" /><circle cx="16" cy="19.6" r="1.4" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.4 6.4 0 0 0 10.1 10.1Z" />
+      <path d="M17 3.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7Z" style="fill:var(--ico-accent)" />
+    </symbol>
+    <symbol id="i-ferry" viewBox="0 0 24 24">
+      <path d="M3 14.5h18l-2.4 3.8H5.4Z" /><path d="M6.8 14.5v-4h8.4l2 4" />
+      <rect x="9" y="6.4" width="2.6" height="4.1" style="fill:var(--ico-accent)" />
+      <path d="M2 21.5c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1" />
+    </symbol>
+    <symbol id="i-train" viewBox="0 0 24 24">
+      <rect x="6" y="2.8" width="12" height="14.4" rx="4" /><rect x="8.2" y="5.6" width="7.6" height="4.4" rx="1.4" style="fill:var(--ico-accent)" />
+      <circle cx="9.3" cy="13.4" r=".9" /><circle cx="14.7" cy="13.4" r=".9" /><path d="M8.6 17.2l-2.2 4M15.4 17.2l2.2 4" />
+    </symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24">
+      <circle cx="12" cy="8.5" r="1.6" style="fill:var(--ico-accent)" /><path d="M8.5 21l3.5-11 3.5 11M9.6 17.5h4.8" />
+      <path d="M8.6 5.1a4.8 4.8 0 0 0 0 6.8M15.4 5.1a4.8 4.8 0 0 1 0 6.8M5.8 2.3a8.8 8.8 0 0 0 0 12.4M18.2 2.3a8.8 8.8 0 0 1 0 12.4" />
+    </symbol>
+    <symbol id="i-gate" viewBox="0 0 24 24">
+      <path d="M2.5 21V5.5h19V21" /><path d="M2.5 8.5h19" style="stroke:var(--ico-accent)" />
+      <path d="M8 21v-6.4a4 4 0 0 1 8 0V21" /><path d="M1.5 21h21" />
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" />
+      <circle cx="15.5" cy="15" r="2" style="fill:var(--ico-accent)" />
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2" style="fill:var(--ico-accent)" />
+      <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4" />
+      <path d="M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7" />
+    </symbol>
   </svg>
 
   <script src="script.js"></script>
