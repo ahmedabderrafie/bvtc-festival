@@ -22,7 +22,9 @@
   /* ---------------- Data ---------------- */
   const ARTISTS = [
     { name: "Souad Massi", day: "d1", origin: "Algérie", style: "Folk, chaâbi & chanson", file: "Souad_Massi_TFF_01.JPG", headliner: true },
-    { name: "Vicente Amigo", day: "d2", origin: "Andalousie", style: "Guitare flamenca", file: "Alimentáis nuestra vida - VICENTE AMIGO.png", headliner: true },
+    { name: "Vicente Amigo", day: "d2", origin: "Andalousie", style: "Guitare flamenca", headliner: true,
+      img: "https://live.staticflickr.com/2446/4001944182_f245d9b6ce_c.jpg", pos: "center 30%",
+      credit: "© flamenco.cat · CC BY-NC", creditUrl: "https://www.flickr.com/photos/zinuzanu/4001944182/" },
     { name: "Hindi Zahra", day: "d1", origin: "Maroc", style: "Folk, blues & amazigh", file: "Hindi-Zahra_2010.jpg" },
     { name: "Hamid El Kasri", day: "d1", origin: "Nord du Maroc", style: "Maâlem gnaoua", file: "Hamid_el_Kasri.jpg" },
     { name: "Oum", day: "d1", origin: "Maroc", style: "Soul saharienne", file: "Oum_01_(fcm).jpg" },
@@ -362,9 +364,9 @@
     wrap.innerHTML = ARTISTS.map((a) => `
       <article class="artist reveal" data-day="${a.day}">
         <div class="artist-media">
-        ${a.file
-          ? `<img src="${commons(a.file, 800)}" alt="${escapeHTML(a.name)} en concert" loading="lazy" decoding="async" />
-             <a class="artist-credit" href="${commonsPage(a.file)}" target="_blank" rel="noopener" title="Source et licence de la photo">© Wikimedia Commons</a>`
+        ${a.file || a.img
+          ? `<img src="${a.img || commons(a.file, 800)}" alt="${escapeHTML(a.name)} en concert" loading="lazy" decoding="async"${a.pos ? ` style="object-position:${a.pos}"` : ""} />
+             <a class="artist-credit" href="${a.creditUrl || commonsPage(a.file)}" target="_blank" rel="noopener" title="Source et licence de la photo">${escapeHTML(a.credit || "© Wikimedia Commons")}</a>`
           : `<div class="artist-ph" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#khatam" /></svg></div>`}
         ${a.headliner ? `<span class="badge-hl">Tête d’affiche</span>` : ""}
         </div>
